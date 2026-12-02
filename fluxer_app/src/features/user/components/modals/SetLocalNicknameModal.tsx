@@ -97,4 +97,3 @@ export const SetLocalNicknameModal: React.FC<SetLocalNicknameModalProps> = obser
 		</Modal.Root>
 	);
 });
-

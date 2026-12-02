@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import {
-	LocalNicknameCache,
-	type LocalNicknameStorage,
-} from '@app/features/user/state/LocalNicknameCache';
+import {LocalNicknameCache, type LocalNicknameStorage} from '@app/features/user/state/LocalNicknameCache';
 import {describe, expect, it} from 'vitest';
 
 function deferred<T>(): {promise: Promise<T>; resolve: (value: T) => void} {
@@ -50,4 +47,3 @@ describe('LocalNicknameCache', () => {
 		expect(cache.get('9', '111')).toBe('Saved nickname');
 	});
 });
-

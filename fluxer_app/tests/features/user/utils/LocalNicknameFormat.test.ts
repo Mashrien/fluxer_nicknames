@@ -12,4 +12,3 @@ describe('applyLocalNickname', () => {
 		expect(applyLocalNickname('Existing server nickname', null, 'realUser')).toBe('Existing server nickname');
 	});
 });
-

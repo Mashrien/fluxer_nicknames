@@ -7,4 +7,3 @@ export function applyLocalNickname(
 ): string {
 	return localNickname ? `${localNickname} - [${username}]` : existingDisplayName;
 }
-

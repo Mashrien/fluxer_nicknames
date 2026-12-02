@@ -3,6 +3,7 @@
 import {promises as fs} from 'node:fs';
 import path from 'node:path';
 import {writeFileAtomically} from '@electron/main/AtomicFile';
+
 const MAX_NICKNAME_LENGTH = 32;
 const NUMERIC_ID = /^\d+$/u;
 
@@ -65,7 +66,8 @@ export async function writeLocalNickname(
 ): Promise<LocalNicknameMap> {
 	const normalizedGuildId = requireNumericId(guildId, 'Guild ID');
 	const normalizedUserId = requireNumericId(userId, 'User ID');
-	const normalizedNickname = nickname === null || nickname.trim().length === 0 ? null : normalizeNickname(nickname.trim());
+	const normalizedNickname =
+		nickname === null || nickname.trim().length === 0 ? null : normalizeNickname(nickname.trim());
 	const nicknames = await readLocalNicknames(configDirectory, normalizedGuildId);
 	if (normalizedNickname === null) {
 		delete nicknames[normalizedUserId];
@@ -80,4 +82,3 @@ export async function writeLocalNickname(
 	);
 	return nicknames;
 }
-

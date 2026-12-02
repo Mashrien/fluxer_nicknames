@@ -18,30 +18,27 @@ interface LocalNicknameMenuItemProps {
 	onClose: () => void;
 }
 
-export const LocalNicknameMenuItem: React.FC<LocalNicknameMenuItemProps> = observer(
-	({guildId, user, onClose}) => {
-		const handleSetNickname = useCallback(() => {
-			ModalCommands.pushAfterBottomSheetClose(
-				onClose,
-				modal(() => (
-					<SetLocalNicknameModal
-						guildId={guildId}
-						user={user}
-						data-flx="ui.action-menu.items.local-nickname-menu-item.modal"
-					/>
-				)),
-			);
-		}, [guildId, onClose, user]);
-		if (!getElectronAPI()?.writeLocalNickname) return null;
-		return (
-			<MenuItem
-				icon={<ChangeNicknameIcon data-flx="ui.action-menu.items.local-nickname-menu-item.icon" />}
-				onClick={handleSetNickname}
-				data-flx="ui.action-menu.items.local-nickname-menu-item.menu-item"
-			>
-				<Trans>Set Nickname</Trans>
-			</MenuItem>
+export const LocalNicknameMenuItem: React.FC<LocalNicknameMenuItemProps> = observer(({guildId, user, onClose}) => {
+	const handleSetNickname = useCallback(() => {
+		ModalCommands.pushAfterBottomSheetClose(
+			onClose,
+			modal(() => (
+				<SetLocalNicknameModal
+					guildId={guildId}
+					user={user}
+					data-flx="ui.action-menu.items.local-nickname-menu-item.modal"
+				/>
+			)),
 		);
-	},
-);
-
+	}, [guildId, onClose, user]);
+	if (!getElectronAPI()?.writeLocalNickname) return null;
+	return (
+		<MenuItem
+			icon={<ChangeNicknameIcon data-flx="ui.action-menu.items.local-nickname-menu-item.icon" />}
+			onClick={handleSetNickname}
+			data-flx="ui.action-menu.items.local-nickname-menu-item.menu-item"
+		>
+			<Trans>Set Nickname</Trans>
+		</MenuItem>
+	);
+});

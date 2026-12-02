@@ -2,11 +2,7 @@
 
 import os from 'node:os';
 import path from 'node:path';
-import {
-	readLocalNicknames,
-	requireNumericId,
-	writeLocalNickname,
-} from '@electron/main/LocalNicknameFiles';
+import {readLocalNicknames, requireNumericId, writeLocalNickname} from '@electron/main/LocalNicknameFiles';
 import {requirePrivilegedRendererDocumentSender} from '@electron/main/PrivilegedRendererDocuments';
 import {ipcMain} from 'electron';
 
@@ -24,20 +20,16 @@ export function registerLocalNicknameIpcHandlers(): void {
 		requirePrivilegedRendererDocumentSender(event, READ_LOCAL_NICKNAMES_CHANNEL);
 		return readLocalNicknames(configDirectory, requireNumericId(guildId, 'Guild ID'));
 	});
-	ipcMain.handle(
-		WRITE_LOCAL_NICKNAME_CHANNEL,
-		(event, guildId: unknown, userId: unknown, nickname: unknown) => {
-			requirePrivilegedRendererDocumentSender(event, WRITE_LOCAL_NICKNAME_CHANNEL);
-			if (nickname !== null && typeof nickname !== 'string') {
-				throw new Error('Nickname must be a string or null');
-			}
-			return writeLocalNickname(
-				configDirectory,
-				requireNumericId(guildId, 'Guild ID'),
-				requireNumericId(userId, 'User ID'),
-				nickname,
-			);
-		},
-	);
+	ipcMain.handle(WRITE_LOCAL_NICKNAME_CHANNEL, (event, guildId: unknown, userId: unknown, nickname: unknown) => {
+		requirePrivilegedRendererDocumentSender(event, WRITE_LOCAL_NICKNAME_CHANNEL);
+		if (nickname !== null && typeof nickname !== 'string') {
+			throw new Error('Nickname must be a string or null');
+		}
+		return writeLocalNickname(
+			configDirectory,
+			requireNumericId(guildId, 'Guild ID'),
+			requireNumericId(userId, 'User ID'),
+			nickname,
+		);
+	});
 }
-
